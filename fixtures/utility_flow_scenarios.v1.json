@@ -1,0 +1,1003 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "anonymous-indoor-utility-flow-concept",
+  "title": "Anonymous indoor agriculture utility-flow scenarios",
+  "status": "visualization_concept_only",
+  "anonymous_synthetic_assumptions": true,
+  "site_design_validated": false,
+  "certification_claims": "none",
+  "location": "Anonymous synthetic facility; coordinates and site identifiers intentionally omitted.",
+  "accounting_period": {
+    "value": 1,
+    "unit": "day"
+  },
+  "exclusions": [
+    "crop dosing recipes",
+    "actual coordinates or site identifiers",
+    "equipment actuation or control outputs",
+    "plant DNA editing",
+    "sustainable or closed-loop certification"
+  ],
+  "media": {
+    "water": {
+      "unit": "L/day",
+      "balance_policy": "conserved",
+      "tolerance": 1e-09,
+      "boundary_nodes_exempt": true
+    },
+    "electrical_energy": {
+      "unit": "kWh/day",
+      "balance_policy": "conserved",
+      "tolerance": 1e-09,
+      "boundary_nodes_exempt": true
+    },
+    "information": {
+      "unit": "records/day",
+      "balance_policy": "explicitly_unbalanced",
+      "unbalanced_reason": "Monitoring records are logical messages, not a conserved physical quantity; generation, filtering, and display need not balance.",
+      "boundary_nodes_exempt": true
+    }
+  },
+  "nodes": [
+    {
+      "id": "makeup_water",
+      "kind": "source",
+      "label": "Anonymous makeup-water source"
+    },
+    {
+      "id": "rain_recovery",
+      "kind": "source",
+      "label": "Optional rain recovery"
+    },
+    {
+      "id": "condensate_recovery",
+      "kind": "source",
+      "label": "HVAC condensate recovery"
+    },
+    {
+      "id": "water_treatment",
+      "kind": "process",
+      "label": "Process-water treatment"
+    },
+    {
+      "id": "treatment_reject",
+      "kind": "sink",
+      "label": "Treatment reject requiring disposition review"
+    },
+    {
+      "id": "clean_water_tank",
+      "kind": "process",
+      "label": "Clean-water tank with zero assumed daily storage change"
+    },
+    {
+      "id": "irrigation_supply",
+      "kind": "process",
+      "label": "Recirculating irrigation supply"
+    },
+    {
+      "id": "root_zone",
+      "kind": "process",
+      "label": "Anonymous planted root zone"
+    },
+    {
+      "id": "crop_water_use",
+      "kind": "sink",
+      "label": "Illustrative crop use and evaporation"
+    },
+    {
+      "id": "return_sump",
+      "kind": "process",
+      "label": "Filtered return sump"
+    },
+    {
+      "id": "purge_handling",
+      "kind": "process",
+      "label": "Purge collection"
+    },
+    {
+      "id": "purge_destination",
+      "kind": "sink",
+      "label": "Unspecified permitted purge destination"
+    },
+    {
+      "id": "grid_supply",
+      "kind": "source",
+      "label": "Grid electricity"
+    },
+    {
+      "id": "solar_supply",
+      "kind": "source",
+      "label": "Illustrative solar electricity"
+    },
+    {
+      "id": "backup_supply",
+      "kind": "source",
+      "label": "Unspecified backup supply"
+    },
+    {
+      "id": "electrical_bus",
+      "kind": "process",
+      "label": "Facility electrical bus"
+    },
+    {
+      "id": "led_lighting",
+      "kind": "process",
+      "label": "Indoor LED lighting"
+    },
+    {
+      "id": "energy_conversion_sink",
+      "kind": "sink",
+      "label": "Unmodeled useful-work and heat boundary"
+    },
+    {
+      "id": "hvac",
+      "kind": "process",
+      "label": "HVAC and dehumidification"
+    },
+    {
+      "id": "pumps",
+      "kind": "process",
+      "label": "Water-circulation pumps"
+    },
+    {
+      "id": "controls",
+      "kind": "process",
+      "label": "Controls and monitoring electrical load"
+    },
+    {
+      "id": "cold_storage",
+      "kind": "process",
+      "label": "Cold-storage electrical load"
+    },
+    {
+      "id": "nutrient_a_store",
+      "kind": "process",
+      "label": "Nutrient A inventory boundary"
+    },
+    {
+      "id": "nutrient_b_store",
+      "kind": "process",
+      "label": "Nutrient B inventory boundary"
+    },
+    {
+      "id": "ph_adjuster_store",
+      "kind": "process",
+      "label": "pH-adjuster inventory boundary"
+    },
+    {
+      "id": "sanitation_store",
+      "kind": "process",
+      "label": "Sanitation-chemical inventory boundary"
+    },
+    {
+      "id": "sensor_network",
+      "kind": "process",
+      "label": "Local sensor network"
+    },
+    {
+      "id": "local_controller",
+      "kind": "process",
+      "label": "Local monitoring controller"
+    },
+    {
+      "id": "operator_dashboard",
+      "kind": "sink",
+      "label": "Local operator dashboard"
+    }
+  ],
+  "lighting": {
+    "node_id": "led_lighting",
+    "timer_id": "lighting_photoperiod",
+    "lit_area": {
+      "value": 120,
+      "unit": "m2"
+    },
+    "average_input_power_density": {
+      "value": 400,
+      "unit": "W/m2"
+    },
+    "assumption": "Constant synthetic average input power while on; no crop-specific PPFD, DLI, spectrum, or dosing prescription."
+  },
+  "timers": [
+    {
+      "id": "lighting_photoperiod",
+      "node_id": "led_lighting",
+      "time_base": "anonymous local operating time; actual timezone and clock behavior unknown",
+      "day_length": {
+        "value": 1440,
+        "unit": "min"
+      },
+      "boundary_convention": "start_inclusive_end_exclusive",
+      "intervals": [
+        {
+          "start": {
+            "value": 360,
+            "unit": "min_after_midnight"
+          },
+          "end": {
+            "value": 1320,
+            "unit": "min_after_midnight"
+          }
+        }
+      ],
+      "expected_daily_on": {
+        "value": 960,
+        "unit": "min"
+      }
+    }
+  ],
+  "inventory_boundaries": {
+    "scope": "Synthetic on-hand quantities only. Compositions, concentrations, dosing rates, crop recipes, compatibility, containment, and handling designs are outside this fixture.",
+    "items": [
+      {
+        "id": "nutrient_a_inventory",
+        "container_node_id": "nutrient_a_store",
+        "category": "nutrient_concentrate",
+        "amount": {
+          "value": 25,
+          "unit": "kg"
+        }
+      },
+      {
+        "id": "nutrient_b_inventory",
+        "container_node_id": "nutrient_b_store",
+        "category": "nutrient_concentrate",
+        "amount": {
+          "value": 20,
+          "unit": "kg"
+        }
+      },
+      {
+        "id": "ph_adjuster_inventory",
+        "container_node_id": "ph_adjuster_store",
+        "category": "ph_adjustment_chemical",
+        "amount": {
+          "value": 10,
+          "unit": "L"
+        }
+      },
+      {
+        "id": "sanitation_inventory",
+        "container_node_id": "sanitation_store",
+        "category": "sanitation_chemical",
+        "amount": {
+          "value": 15,
+          "unit": "L"
+        }
+      }
+    ]
+  },
+  "backup": {
+    "node_id": "backup_supply",
+    "mode": "normal-day zero contribution; no autonomy or reliability claim",
+    "critical_load_nodes": [
+      "controls",
+      "pumps",
+      "cold_storage"
+    ],
+    "autonomy_unknown_id": "backup_autonomy",
+    "transfer_and_load_shedding": "Not modeled; engineering required and no equipment commands are generated."
+  },
+  "local_control": {
+    "controller_node_id": "local_controller",
+    "dashboard_node_id": "operator_dashboard",
+    "mode": "local monitoring and operator display only",
+    "internet_required": false,
+    "equipment_outputs": "not_modeled",
+    "data_flow_medium": "information"
+  },
+  "sensors": [
+    {
+      "id": "air_temperature_sensor",
+      "node_id": "hvac",
+      "measured_variable": "air temperature",
+      "unit": "degC",
+      "sample_interval": {
+        "value": 5,
+        "unit": "min"
+      }
+    },
+    {
+      "id": "air_humidity_sensor",
+      "node_id": "hvac",
+      "measured_variable": "relative humidity",
+      "unit": "%RH",
+      "sample_interval": {
+        "value": 5,
+        "unit": "min"
+      }
+    },
+    {
+      "id": "return_flow_sensor",
+      "node_id": "return_sump",
+      "measured_variable": "return flow",
+      "unit": "L/min",
+      "sample_interval": {
+        "value": 1,
+        "unit": "min"
+      }
+    },
+    {
+      "id": "tank_level_sensor",
+      "node_id": "clean_water_tank",
+      "measured_variable": "tank level",
+      "unit": "%",
+      "sample_interval": {
+        "value": 1,
+        "unit": "min"
+      }
+    },
+    {
+      "id": "electrical_energy_sensor",
+      "node_id": "electrical_bus",
+      "measured_variable": "electrical energy",
+      "unit": "kWh",
+      "sample_interval": {
+        "value": 15,
+        "unit": "min"
+      }
+    },
+    {
+      "id": "leak_sensor",
+      "node_id": "root_zone",
+      "measured_variable": "leak indication",
+      "unit": "boolean",
+      "sample_interval": {
+        "value": 1,
+        "unit": "min"
+      }
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "source_water_quality",
+      "status": "unknown",
+      "reason": "No source-water sample or analysis is represented.",
+      "required_evidence": "Site-specific laboratory water-quality analysis and treatment review."
+    },
+    {
+      "id": "actual_crop_water_use",
+      "status": "unknown",
+      "reason": "Crop water use is an anonymous accounting assumption, not a measurement.",
+      "required_evidence": "Metered crop-cycle water balance and saleable-yield records."
+    },
+    {
+      "id": "rainfall_availability",
+      "status": "unknown",
+      "reason": "No climate series, catchment area, or storage sizing is supplied.",
+      "required_evidence": "Local rainfall records and a separate catchment/storage water balance."
+    },
+    {
+      "id": "recovered_water_quality",
+      "status": "unknown",
+      "reason": "Condensate and rain quality, treatment needs, and permissibility are unresolved.",
+      "required_evidence": "Water-quality testing, materials review, and applicable regulatory review."
+    },
+    {
+      "id": "sensor_calibration",
+      "status": "unknown",
+      "reason": "Sensor accuracy, drift, placement, and calibration are not modeled.",
+      "required_evidence": "Instrument specifications and calibration records."
+    },
+    {
+      "id": "backup_autonomy",
+      "status": "unknown",
+      "reason": "Backup capacity, outage duration, and critical-load runtime are not sized.",
+      "required_evidence": "Load study, outage criteria, equipment selection, and commissioned test results."
+    },
+    {
+      "id": "chemical_inventory_composition",
+      "status": "unknown",
+      "reason": "Inventory amounts do not identify chemical formulations or safe storage requirements.",
+      "required_evidence": "Safety data sheets, inventory records, and qualified storage/handling design."
+    },
+    {
+      "id": "discharge_requirements",
+      "status": "unknown",
+      "reason": "Treatment reject and purge destinations are accounting sinks only.",
+      "required_evidence": "Site-specific discharge, reuse, and waste-disposition approval."
+    },
+    {
+      "id": "timer_clock_behavior",
+      "status": "unknown",
+      "reason": "Power-loss behavior, clock drift, and manual override logic are not modeled.",
+      "required_evidence": "Controller specification and witnessed functional tests."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "baseline_condensate",
+      "label": "Baseline with condensate recovery",
+      "description": "Synthetic normal day with condensate recovery and no rain input.",
+      "flows": [
+        {
+          "id": "baseline_makeup_to_treatment",
+          "medium": "water",
+          "from_node": "makeup_water",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 300,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_rain_to_treatment",
+          "medium": "water",
+          "from_node": "rain_recovery",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 0,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_condensate_to_treatment",
+          "medium": "water",
+          "from_node": "condensate_recovery",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 200,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_treatment_to_clean",
+          "medium": "water",
+          "from_node": "water_treatment",
+          "to_node": "clean_water_tank",
+          "quantity": {
+            "value": 1800,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_treatment_to_reject",
+          "medium": "water",
+          "from_node": "water_treatment",
+          "to_node": "treatment_reject",
+          "quantity": {
+            "value": 100,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_clean_to_irrigation",
+          "medium": "water",
+          "from_node": "clean_water_tank",
+          "to_node": "irrigation_supply",
+          "quantity": {
+            "value": 1800,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_irrigation_to_root",
+          "medium": "water",
+          "from_node": "irrigation_supply",
+          "to_node": "root_zone",
+          "quantity": {
+            "value": 1800,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_root_to_crop",
+          "medium": "water",
+          "from_node": "root_zone",
+          "to_node": "crop_water_use",
+          "quantity": {
+            "value": 350,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_root_to_purge",
+          "medium": "water",
+          "from_node": "root_zone",
+          "to_node": "purge_handling",
+          "quantity": {
+            "value": 50,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_root_to_return",
+          "medium": "water",
+          "from_node": "root_zone",
+          "to_node": "return_sump",
+          "quantity": {
+            "value": 1400,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_return_to_treatment",
+          "medium": "water",
+          "from_node": "return_sump",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 1400,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_purge_to_destination",
+          "medium": "water",
+          "from_node": "purge_handling",
+          "to_node": "purge_destination",
+          "quantity": {
+            "value": 50,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "baseline_grid_to_bus",
+          "medium": "electrical_energy",
+          "from_node": "grid_supply",
+          "to_node": "electrical_bus",
+          "quantity": {
+            "value": 1120,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_solar_to_bus",
+          "medium": "electrical_energy",
+          "from_node": "solar_supply",
+          "to_node": "electrical_bus",
+          "quantity": {
+            "value": 100,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_backup_to_bus",
+          "medium": "electrical_energy",
+          "from_node": "backup_supply",
+          "to_node": "electrical_bus",
+          "quantity": {
+            "value": 0,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_bus_to_lighting",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "led_lighting",
+          "quantity": {
+            "value": 768,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_bus_to_hvac",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "hvac",
+          "quantity": {
+            "value": 280,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_bus_to_pumps",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "pumps",
+          "quantity": {
+            "value": 48,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_bus_to_controls",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "controls",
+          "quantity": {
+            "value": 12,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_bus_to_cold_storage",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "cold_storage",
+          "quantity": {
+            "value": 60,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_bus_to_treatment",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 52,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_sensor_records",
+          "medium": "information",
+          "from_node": "sensor_network",
+          "to_node": "local_controller",
+          "quantity": {
+            "value": 24,
+            "unit": "records/day"
+          }
+        },
+        {
+          "id": "baseline_dashboard_records",
+          "medium": "information",
+          "from_node": "local_controller",
+          "to_node": "operator_dashboard",
+          "quantity": {
+            "value": 24,
+            "unit": "records/day"
+          }
+        },
+        {
+          "id": "baseline_led_lighting_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "led_lighting",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 768,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_hvac_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "hvac",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 280,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_pumps_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "pumps",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 48,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_controls_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "controls",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 12,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_cold_storage_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "cold_storage",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 60,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "baseline_water_treatment_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "water_treatment",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 52,
+            "unit": "kWh/day"
+          }
+        }
+      ]
+    },
+    {
+      "id": "optional_condensate_rain",
+      "label": "Option with condensate and rain recovery",
+      "description": "Synthetic normal day replacing makeup water with an illustrative rain contribution and adding treatment energy.",
+      "flows": [
+        {
+          "id": "rain_option_makeup_to_treatment",
+          "medium": "water",
+          "from_node": "makeup_water",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 0,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_rain_to_treatment",
+          "medium": "water",
+          "from_node": "rain_recovery",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 300,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_condensate_to_treatment",
+          "medium": "water",
+          "from_node": "condensate_recovery",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 200,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_treatment_to_clean",
+          "medium": "water",
+          "from_node": "water_treatment",
+          "to_node": "clean_water_tank",
+          "quantity": {
+            "value": 1800,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_treatment_to_reject",
+          "medium": "water",
+          "from_node": "water_treatment",
+          "to_node": "treatment_reject",
+          "quantity": {
+            "value": 100,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_clean_to_irrigation",
+          "medium": "water",
+          "from_node": "clean_water_tank",
+          "to_node": "irrigation_supply",
+          "quantity": {
+            "value": 1800,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_irrigation_to_root",
+          "medium": "water",
+          "from_node": "irrigation_supply",
+          "to_node": "root_zone",
+          "quantity": {
+            "value": 1800,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_root_to_crop",
+          "medium": "water",
+          "from_node": "root_zone",
+          "to_node": "crop_water_use",
+          "quantity": {
+            "value": 350,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_root_to_purge",
+          "medium": "water",
+          "from_node": "root_zone",
+          "to_node": "purge_handling",
+          "quantity": {
+            "value": 50,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_root_to_return",
+          "medium": "water",
+          "from_node": "root_zone",
+          "to_node": "return_sump",
+          "quantity": {
+            "value": 1400,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_return_to_treatment",
+          "medium": "water",
+          "from_node": "return_sump",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 1400,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_purge_to_destination",
+          "medium": "water",
+          "from_node": "purge_handling",
+          "to_node": "purge_destination",
+          "quantity": {
+            "value": 50,
+            "unit": "L/day"
+          }
+        },
+        {
+          "id": "rain_option_grid_to_bus",
+          "medium": "electrical_energy",
+          "from_node": "grid_supply",
+          "to_node": "electrical_bus",
+          "quantity": {
+            "value": 1126,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_solar_to_bus",
+          "medium": "electrical_energy",
+          "from_node": "solar_supply",
+          "to_node": "electrical_bus",
+          "quantity": {
+            "value": 100,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_backup_to_bus",
+          "medium": "electrical_energy",
+          "from_node": "backup_supply",
+          "to_node": "electrical_bus",
+          "quantity": {
+            "value": 0,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_bus_to_lighting",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "led_lighting",
+          "quantity": {
+            "value": 768,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_bus_to_hvac",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "hvac",
+          "quantity": {
+            "value": 280,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_bus_to_pumps",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "pumps",
+          "quantity": {
+            "value": 48,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_bus_to_controls",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "controls",
+          "quantity": {
+            "value": 12,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_bus_to_cold_storage",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "cold_storage",
+          "quantity": {
+            "value": 60,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_bus_to_treatment",
+          "medium": "electrical_energy",
+          "from_node": "electrical_bus",
+          "to_node": "water_treatment",
+          "quantity": {
+            "value": 58,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_sensor_records",
+          "medium": "information",
+          "from_node": "sensor_network",
+          "to_node": "local_controller",
+          "quantity": {
+            "value": 24,
+            "unit": "records/day"
+          }
+        },
+        {
+          "id": "rain_option_dashboard_records",
+          "medium": "information",
+          "from_node": "local_controller",
+          "to_node": "operator_dashboard",
+          "quantity": {
+            "value": 24,
+            "unit": "records/day"
+          }
+        },
+        {
+          "id": "rain_option_led_lighting_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "led_lighting",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 768,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_hvac_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "hvac",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 280,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_pumps_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "pumps",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 48,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_controls_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "controls",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 12,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_cold_storage_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "cold_storage",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 60,
+            "unit": "kWh/day"
+          }
+        },
+        {
+          "id": "rain_option_water_treatment_to_energy_sink",
+          "medium": "electrical_energy",
+          "from_node": "water_treatment",
+          "to_node": "energy_conversion_sink",
+          "quantity": {
+            "value": 58,
+            "unit": "kWh/day"
+          }
+        }
+      ]
+    }
+  ]
+}

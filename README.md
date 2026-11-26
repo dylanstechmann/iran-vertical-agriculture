@@ -16,6 +16,23 @@ The model is **illustrative**, not construction-ready. It uses **metric units** 
 - `iran_boundary_simplified.json` — simplified boundary and center coordinates used by the national map scene.
 - `README.md` — this outline and legend.
 - The rural-Florida scenario track now lives in its own repository; see "Side scenario: rural Florida" below.
+- `fixtures/utility_flow_scenarios.v1.json` plus standard-library validation/tests and generated model notes.
+
+## Executable concept fixture
+
+The machine-readable fixture adds anonymous synthetic utility-flow arithmetic without changing the visual narrative. It covers lighting and photoperiod boundaries, recirculation and optional recovery, chemical inventory boundaries, energy/backup, sensors, and local monitoring. It is not a validated site design, control system, crop recipe, or certification.
+
+- `MODEL_ASSUMPTIONS.md` records scope, inputs, and explicit unknowns.
+- `MODEL_COMPARISON.md` contains generated scenario arithmetic and links to the separate computational and educational projects.
+- `tools/utility_flow.py` validates IDs, references, units, values, balances, and timers; `tests/test_utility_flow.py` exercises those rules.
+
+Run from this repository:
+
+```sh
+python3 tools/utility_flow.py
+python3 tools/generate_model_docs.py --check
+python3 -m unittest discover -s tests -v
+```
 
 ## Scene index
 | Scene | Purpose | Camera |
